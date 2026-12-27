@@ -18,6 +18,7 @@ DROP TABLE IF EXISTS device_category;
 DROP TABLE IF EXISTS lab;
 DROP TABLE IF EXISTS notice;
 DROP TABLE IF EXISTS sys_user;
+DROP TABLE IF EXISTS spark_analysis;
 
 -- 1. 用户表
 CREATE TABLE sys_user (
@@ -202,6 +203,16 @@ CREATE TABLE notice (
     update_time  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='公告表';
+
+-- 12. Spark 分析结果表
+CREATE TABLE spark_analysis (
+    id          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    metric      VARCHAR(100) NOT NULL COMMENT '指标名',
+    result_json TEXT         NOT NULL COMMENT '结果JSON',
+    run_time    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '运行时间',
+    PRIMARY KEY (id),
+    KEY idx_metric (metric)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Spark分析结果表';
 
 -- =====================================================================
 -- 基础种子数据
