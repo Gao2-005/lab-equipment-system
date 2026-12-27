@@ -38,6 +38,10 @@
           <el-icon><DataLine /></el-icon>
           <span>数据看板</span>
         </el-menu-item>
+        <el-menu-item v-if="isAdmin" index="/realtime">
+          <el-icon><Odometer /></el-icon>
+          <span>大数据面板</span>
+        </el-menu-item>
       </el-menu>
 
       <div class="aside-footer">
@@ -94,7 +98,8 @@ const titles = {
   '/usages': '使用登记',
   '/repairs': '我的报修',
   '/repair-manage': '报修处理',
-  '/dashboard': '数据看板'
+  '/dashboard': '数据看板',
+  '/realtime': '实时大数据面板'
 }
 
 const pageTitle = computed(() => titles[route.path] || '设备管理')

@@ -14,7 +14,8 @@ const routes = [
       { path: 'usages', name: 'usages', component: () => import('../views/UsageList.vue') },
       { path: 'repairs', name: 'repairs', component: () => import('../views/RepairList.vue') },
       { path: 'repair-manage', name: 'repairManage', component: () => import('../views/RepairManage.vue') },
-      { path: 'dashboard', name: 'dashboard', component: () => import('../views/Dashboard.vue') }
+      { path: 'dashboard', name: 'dashboard', component: () => import('../views/Dashboard.vue') },
+      { path: 'realtime', name: 'realtime', component: () => import('../views/RealtimeDashboard.vue') }
     ]
   }
 ]

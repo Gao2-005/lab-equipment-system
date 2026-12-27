@@ -56,6 +56,8 @@ public class SecurityConfig {
                         .antMatchers(HttpMethod.GET, "/api/stats/device-usage").hasRole("ADMIN")
                         .antMatchers(HttpMethod.GET, "/api/stats/reservation-trend").hasRole("ADMIN")
                         .antMatchers(HttpMethod.GET, "/api/stats/repair-summary").hasRole("ADMIN")
+                        .antMatchers("/api/simulator/**").hasRole("ADMIN")
+                        .antMatchers("/api/realtime/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
